@@ -5,8 +5,7 @@
 	"account_id": "5d1dce4d9371c8be9498d3aa37af4ada",
 	"compatibility_date": "2026-12-01",
 	"workers_dev": true,
-	// A route, not a custom domain: it sits on top of the existing proxied DNS record.
-	"routes": [{ "pattern": "garden.oddward.space/*", "zone_name": "oddward.space" }],
+	"routes": [{ "pattern": "garden.oddward.space", "custom_domain": true }],
 	// Static assets only: no Worker script, so requests are free and unlimited.
 	"assets": {
 		"directory": "./out",
