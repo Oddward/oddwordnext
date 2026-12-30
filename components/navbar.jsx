@@ -8,6 +8,7 @@ import styles from "./navbar.module.css";
 import { Icon } from "@iconify-icon/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import useGardenStore from "../store/gardenStore";
+import { contactEndpoint } from "../lib/site";
 
 export default function Navbar() {
     const toggleSidebar = useGardenStore((s) => s.toggleSidebar);
@@ -145,6 +146,26 @@ export function NavContactForm() {
     const activeSidebar = useGardenStore((s) => s.activeSidebar);
     const closeSidebar  = useGardenStore((s) => s.closeSidebar);
     const isOpen = activeSidebar === 'contact';
+    const [status, setStatus] = useState('idle'); // idle | sending | success | error
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        setStatus('sending');
+        try {
+            const response = await fetch(contactEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(new FormData(form))),
+            });
+            if (!response.ok) throw new Error(`Contact form: ${response.status}`);
+            form.reset();
+            setStatus('success');
+        } catch (err) {
+            console.error(err);
+            setStatus('error');
+        }
+    };
 
     return (
         <div
@@ -167,35 +188,52 @@ export function NavContactForm() {
                     <Icon icon="ri:close-line" width="20" />
                 </button>
             </div>
-            <form action="" method="post" className="flex flex-col gap-2 py-2">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-2 py-2">
+                {/* Spam trap: hidden from people, bots fill it in */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
                 <div>
                     <input
                         type="text"
-                        name="Name"
+                        name="name"
+                        autoComplete="name"
+                        aria-label="Your name"
+                        maxLength={100}
+                        required
                         className={styles["text-input"]}
                         placeholder="enter name..."
                     />
                 </div>
                 <div>
                     <input
-                        type="mail"
-                        name="Email"
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        aria-label="Your email address"
+                        maxLength={254}
+                        required
                         className={styles["text-input"]}
                         placeholder="enter email address..."
                     />
                 </div>
                 <div>
-                    <input
-                        type="textarea"
-                        name="Message"
+                    <textarea
+                        name="message"
+                        aria-label="Your message"
+                        rows={4}
+                        maxLength={5000}
+                        required
                         className={styles["text-input"]}
                         placeholder="enter your message..."
                     />
                 </div>
-                <button type="button" role="submit" className={`btn-solid`}>
+                <button type="submit" disabled={status === 'sending'} className={`btn-solid disabled:opacity-60`}>
                     <Icon icon="ri:send-plane-fill" size="1.2em" class="icon" />
-                    <span>Send</span>
+                    <span>{status === 'sending' ? 'Sending...' : 'Send'}</span>
                 </button>
+                <p role="status" className={`text-sm min-h-5 ${status === 'error' ? 'text-red-400' : 'text-green-400'}`}>
+                    {status === 'success' && 'Message sent. Thank you!'}
+                    {status === 'error' && 'Could not send your message. Please try again.'}
+                </p>
             </form>
             <hr />
             <button type="button" className={styles.navPanelBtn}>
