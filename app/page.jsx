@@ -21,7 +21,7 @@ export default async function Home() {
                 <div className="max-w-5xl mx-auto">
                     <div className="w-[70%] h-auto lg:w-1/2 max-w-56 md:max-w-60">
                         <Image
-                            src="/images/pfp_crop_nobg.png"
+                            src="/images/pfp_crop_nobg.webp"
                             alt="Oddward silhouette hero portrait"
                             className="aspect-auto w-full h-auto border-l border-b border-slate-300 rounded-bl-[1.5rem] md:rounded-bl-[2rem] lg:rounded-bl-[2.5rem]"
                             width={300}

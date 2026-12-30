@@ -102,7 +102,7 @@ export default async function Post({ params }) {
                     <div>
                         <div className={`flex flex-row items-center gap-2 py-4`}>
                             <Image
-                                src={`/images/pfp_cool.jpg`}
+                                src={`/images/pfp_cool.webp`}
                                 alt=""
                                 width={32}
                                 height={32}

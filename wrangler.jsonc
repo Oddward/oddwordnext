@@ -1,0 +1,14 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "oddwordnext",
+	// Pinned so a deploy with the wrong Cloudflare login fails.
+	"account_id": "5d1dce4d9371c8be9498d3aa37af4ada",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	"routes": [{ "pattern": "garden.oddward.space", "custom_domain": true }],
+	// Static assets only: no Worker script, so requests are free and unlimited.
+	"assets": {
+		"directory": "./out",
+		"not_found_handling": "404-page"
+	}
+}

@@ -1,11 +1,12 @@
 import '../styles/global.css'
-import { siteTitle } from '../lib/site'
+import { siteTitle, siteUrl } from '../lib/site'
 import Navbar, { NavContactForm, NavNotesSidebar } from '../components/navbar'
 import Footer from '../components/footer'
 import GardenProvider from '../components/GardenProvider'
 
 // App Router metadata replaces next/head in _app and Layout (site-wide defaults).
 export const metadata = {
+    metadataBase: new URL(siteUrl),
     title: {
         default: siteTitle,
         template: `%s | ${siteTitle}`,
@@ -16,11 +17,6 @@ export const metadata = {
     },
     openGraph: {
         title: siteTitle,
-        images: [
-            `https://og-image.vercel.app/${encodeURI(
-                siteTitle
-            )}.png?theme=light&md=0&fontSize=75px&images=https%3A%2F%2Fassets.vercel.com%2Fimage%2Fupload%2Ffront%2Fassets%2Fdesign%2Fnextjs-black-logo.svg`,
-        ],
     },
     twitter: {
         card: 'summary_large_image',

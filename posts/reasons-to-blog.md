@@ -4,9 +4,9 @@ subtitle: "Inspiration to leverage modern site builders and take ownership of yo
 date: 2022-01-20T18:51:01+0200
 excerpt_separator: <!--cutoff-->
 description: "The space for blogging has seen major shifts as social media took over, yet there's increasing value in having your own little corner of the web."
-thumbnail: '/images/pex-3243090.jpg'
+thumbnail: '/images/pex-3243090.webp'
 image:
-    src: '/images/pex-3243090.jpg'
+    src: '/images/pex-3243090.webp'
     alt: 'Photo of a set of adventuring and exploration tools'
     width: 400
     height: 300
