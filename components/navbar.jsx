@@ -8,7 +8,7 @@ import styles from "./navbar.module.css";
 import { Icon } from "@iconify-icon/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import useGardenStore from "../store/gardenStore";
-import { contactEndpoint } from "../lib/site";
+import { contactEndpoint, getContactEmail } from "../lib/site";
 
 export default function Navbar() {
     const toggleSidebar = useGardenStore((s) => s.toggleSidebar);
@@ -147,6 +147,22 @@ export function NavContactForm() {
     const closeSidebar  = useGardenStore((s) => s.closeSidebar);
     const isOpen = activeSidebar === 'contact';
     const [status, setStatus] = useState('idle'); // idle | sending | success | error
+    const [copyStatus, setCopyStatus] = useState('idle'); // idle | copied | error
+
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(getContactEmail());
+            setCopyStatus('copied');
+        } catch (err) {
+            console.error(err);
+            setCopyStatus('error');
+        }
+        setTimeout(() => setCopyStatus('idle'), 2500);
+    };
+
+    const handleOpenMail = () => {
+        window.location.href = `mailto:${getContactEmail()}`;
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -236,11 +252,15 @@ export function NavContactForm() {
                 </p>
             </form>
             <hr />
-            <button type="button" className={styles.navPanelBtn}>
+            <button type="button" onClick={handleCopyEmail} className={styles.navPanelBtn}>
                 <Icon icon="icon-park-outline:clipboard" size="1.2em" class="icon" />
-                <span>Copy email address</span>
+                <span role="status">
+                    {copyStatus === 'idle' && 'Copy email address'}
+                    {copyStatus === 'copied' && 'Copied!'}
+                    {copyStatus === 'error' && 'Could not copy'}
+                </span>
             </button>
-            <button type="button" className={styles.navPanelBtn}>
+            <button type="button" onClick={handleOpenMail} className={styles.navPanelBtn}>
                 <Icon icon="icon-park-outline:mail-edit" size="1.2em" class="icon" />
                 <span>Open mail client</span>
             </button>
